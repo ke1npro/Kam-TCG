@@ -1,0 +1,23 @@
+# Configuración de Cloudflare Tunnel para Kam TCG
+# 
+# Requisitos:
+#   1. Tener cloudflared instalado: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/
+#   2. Tener una sesión iniciada: cloudflared tunnel login
+#   3. Crear un tunnel: cloudflared tunnel create kam-tcg
+#
+# Luego de crear el tunnel, edita este archivo con el ID del tunnel:
+# tunnel: <TU_TUNNEL_ID>
+# credentials-file: C:\Users\<TU_USUARIO>\.cloudflared\<TU_TUNNEL_ID>.json
+
+tunnel: e289a295-9690-481f-b698-e08d2d6e6c11
+credentials-file: C:\Users\Lenovo\.cloudflared\e289a295-9690-481f-b698-e08d2d6e6c11.json
+
+ingress:
+  # Servidor WebSocket del juego (Node.js)
+  - hostname: kam-tcg.tudominio.com
+    service: ws://localhost:3000
+  # Frontend React (Vite dev server)
+  - hostname: kam-tcg-cliente.tudominio.com
+    service: http://localhost:5173
+  # Fallback: rechazar todo lo demás
+  - service: http_status:404

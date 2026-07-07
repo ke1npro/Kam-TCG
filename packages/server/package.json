@@ -1,0 +1,30 @@
+{
+  "name": "@kam-tcg/server",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "test": "echo 'no tests yet'"
+  },
+  "dependencies": {
+    "@kam-tcg/card-data": "*",
+    "@kam-tcg/engine": "*",
+    "@kam-tcg/shared": "*",
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.10",
+    "tsx": "^4.23.0"
+  }
+}
